@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oficina do Cabelo</title>
+<meta name="description" content="Marque seu horário na Oficina do Cabelo, em Timon, Maranhão.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1f0;--card:#fff;--ink:#14302c;--mut:#5b6f6b;--line:#cdd8d5;--ac:#b3262e;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1e1c;--card:#172b28;--ink:#e8f0ee;--mut:#9cb2ad;--line:#2d4642;--ac:#e0555c;--on:#160506}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1e1c;--card:#172b28;--ink:#e8f0ee;--mut:#9cb2ad;--line:#2d4642;--ac:#e0555c;--on:#160506}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Barlow,system-ui,sans-serif}
+.pole{height:10px;background:repeating-linear-gradient(135deg,var(--ac) 0 12px,#fff 12px 24px,#24528f 24px 36px,#fff 36px 48px)}
+main{max-width:460px;margin:auto;padding:16px}
+h1,h2{font-family:'Barlow Condensed',Impact,sans-serif;margin:0}h1{font-size:2.6rem}h2{font-size:1.5rem;margin:26px 0 10px}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
+button{cursor:pointer}button[aria-pressed="true"],.go{background:var(--ac);color:var(--on);border-color:var(--ac)}
+button:disabled{opacity:.35;text-decoration:line-through}
+.list button{display:flex;justify-content:space-between;width:100%;margin-bottom:6px;text-align:left}
+.days{display:flex;gap:6px;overflow-x:auto}.days button{flex:0 0 66px;padding:8px}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+input,.go{width:100%;margin-bottom:8px}.go{font-weight:600}
+p{color:var(--mut)}.item{background:var(--card);border-left:4px solid var(--ac);padding:12px;margin-bottom:8px}
+.item button{padding:4px 10px;margin:6px 6px 0 0}
+#msg.ok,#msg.er,#hmsg{color:var(--ink);background:var(--card);border:2px solid var(--ac);border-radius:6px;padding:12px;font-weight:600}#msg.ok,#hmsg.ok{border-color:#1f8a5b;background:color-mix(in srgb,#1f8a5b 16%,var(--card))}
+.item a{display:inline-block;color:inherit;padding:6px 0}.list button{gap:12px}.list b{text-align:right;flex:none}.hrd{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px}.hrd input{margin:0;min-width:0;padding:12px 6px}.dia{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;font-weight:600}.dia span{color:var(--mut);font-weight:400}
+.ct{display:grid;grid-template-columns:84px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.ct>b{display:grid;place-content:center;background:var(--ac);color:var(--on);font:700 1.9rem 'Barlow Condensed',Impact,sans-serif}
+.ct>div{padding:12px}.ct strong{display:block;font-size:1.25rem;line-height:1.2;overflow-wrap:anywhere}.ct .sv{color:var(--mut)}
+.bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.bs>*{padding:9px 12px;border-radius:6px}.bs a{flex:1 0 100%;text-align:center;text-decoration:none;font-weight:600;background:#17704a;color:#fff}.bs button{flex:1}
+#loja{margin:6px 0 0}.sem{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.sem button{padding:10px 0}
+nav{display:flex;gap:6px;margin-bottom:14px}nav button{flex:1}[hidden]{display:none!important}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:6px}.nums div{background:var(--card);padding:12px;border-radius:6px}.nums b{display:block;font:700 1.9rem 'Barlow Condensed',Impact,sans-serif}
+progress{width:100%;height:16px;accent-color:var(--ac)}select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;width:100%;margin-bottom:8px}
+.lk{background:none;border:0;color:var(--mut);text-decoration:underline;padding:12px;width:100%}.top{display:flex;justify-content:space-between;align-items:center}
+.av{color:var(--ink);background:var(--card);border:2px solid var(--ac);border-radius:6px;padding:12px;font-weight:600}.av.ok{border-color:#1f8a5b;background:color-mix(in srgb,#1f8a5b 16%,var(--card))}
+.hours p,.days p{grid-column:1/-1;margin:0}.bs input{margin:0;flex:1 1 100%}.go:disabled{text-decoration:none}
+:focus-visible{outline:3px solid #24528f;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="pole"></div>
+<main>
+<p id="erro" class="av" role="alert" hidden></p>
+
+<div id="cli">
+<h1>Oficina do Cabelo</h1>
+<p id="loja">Rua Tenente Antônio Correia da Silva, 610A, Timon, Maranhão</p>
+<h2>Escolha o serviço</h2><div id="s" class="list"><p>Carregando...</p></div>
+<h2>Dia</h2><div id="d" class="days"></div>
+<h2>Horário</h2><div id="h" class="hours"></div>
+<h2>Seus dados</h2>
+<input id="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name" maxlength="59">
+<input id="tel" type="tel" placeholder="WhatsApp com DDD" aria-label="WhatsApp com DDD" autocomplete="tel" maxlength="19">
+<p id="msg" role="status">Escolha o serviço, o dia e o horário.</p>
+<button class="go" id="ok">Confirmar agendamento</button>
+<h2>Meus horários</h2><div id="m"></div>
+<button class="lk" id="ir">Área do barbeiro</button>
+</div>
+
+<form id="login" hidden>
+<h1>Área do barbeiro</h1>
+<p>Entre com seu e-mail e sua senha.</p>
+<input id="email" type="email" placeholder="E-mail" aria-label="E-mail" autocomplete="username" required>
+<input id="senha" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password" required>
+<p id="lmsg" class="av" role="status" hidden></p>
+<button class="go" id="entrar">Entrar</button>
+<button class="lk" type="button" id="esqueci">Esqueci a senha</button>
+<button class="lk" type="button" id="volta">Voltar para marcar horário</button>
+</form>
+
+<form id="nova" hidden>
+<h1>Nova senha</h1>
+<input id="senha2" type="password" placeholder="Nova senha (mínimo 8 letras ou números)" aria-label="Nova senha" autocomplete="new-password" minlength="8" required>
+<p id="nmsg" class="av" role="status" hidden></p>
+<button class="go">Salvar senha</button>
+</form>
+
+<div id="pn" hidden>
+<div class="top"><h1>Painel</h1><button id="sair">Sair</button></div>
+<h2>Clientes marcados</h2><div id="agd"></div>
+<h2>Ganhos de hoje</h2><div class="nums" id="hj"></div>
+<p id="mt"></p><progress id="pg" max="1" value="0" aria-label="Meta do dia"></progress>
+<label for="meta">Meta diária (R$)</label><input id="meta" type="number" min="0" inputmode="numeric">
+<h2>Feitos hoje</h2><div id="fh"></div>
+<h2>Este mês</h2><div class="nums" id="ms"></div>
+<h2>Registrar atendimento sem agendamento</h2><select id="sel" aria-label="Serviço"></select>
+<label for="val">Valor cobrado (R$)</label><input id="val" type="number" min="0" inputmode="numeric"><button class="go" id="add">Registrar atendimento</button>
+<h2>Horário de funcionamento</h2><div id="hrs"></div>
+<label>Pausa começa<input type="time" id="c_pi"></label><label>Pausa termina<input type="time" id="c_pf"></label>
+<p id="hmsg" role="status" hidden></p><button class="go" id="hsv">Salvar horários</button>
+<h2>Dias fechados</h2><p>Toque nos dias da semana em que a barbearia não abre.</p><div class="sem" id="sem"></div>
+<label for="fd">Feriado ou folga em uma data</label><input type="date" id="fd"><button class="go" id="fadd">Fechar nesta data</button><div id="fx"></div>
+</div>
+</main>
+<script>
+// Endereço do banco e chave pública. Esta chave pode ficar na página: quem protege os dados são as regras do banco.
+const URL_BANCO="https://cduquujtzobvktifmlmh.supabase.co",CHAVE="sb_publishable_NHcxeTR4GQB0eAq0WUw66w_W3YI8kGz";
+const $=i=>document.getElementById(i);
+const ler=(k,p)=>{try{return JSON.parse(localStorage.getItem(k))??p}catch(e){return p}};
+const guardar=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=[],HR=[],FX=[],cfg={},ag=[],meta=300,sv=null,dia=null,hora=null,ocup=null,codigos=ler("codigos",[]),sessao=ler("sessao",null),meus=[];
+
+// ---------- Conversa com o banco ----------
+async function pede(caminho,{metodo="GET",corpo,barbeiro,extra}={}){
+ if(barbeiro)await renova();
+ let r;
+ try{r=await fetch(URL_BANCO+caminho,{method:metodo,cache:"no-store",headers:{apikey:CHAVE,"content-type":"application/json",...(barbeiro?{authorization:"Bearer "+sessao.access_token}:{}),...extra},body:corpo===undefined?undefined:JSON.stringify(corpo)})}
+ catch(e){throw Error("Sem conexão. Confira a internet e tente de novo.")}
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){
+  if(barbeiro&&r.status===401){sessao=null;guardar("sessao",null);tela("login");throw Error("Sua entrada venceu. Entre de novo.")}
+  const e=Error(j&&j.code==="P0001"?j.message:"Não deu certo agora. Tente de novo.");e.status=r.status;throw e}
+ return j}
+const rpc=(f,c)=>pede("/rest/v1/rpc/"+f,{metodo:"POST",corpo:c});
+const banco=(c,o)=>pede("/rest/v1/"+c,{...o,barbeiro:true,extra:{prefer:"return=representation"}});
+// Só dá certo se o banco mudou mesmo alguma linha.
+const muda=async(c,metodo,corpo)=>{const r=await banco(c,{metodo,corpo});if(!r||!r.length)throw Error("Nada foi mudado. Atualize a página e tente de novo.");return r};
+function abre(j){sessao={access_token:j.access_token,refresh_token:j.refresh_token,vence:Date.now()+(j.expires_in||3600)*1000};guardar("sessao",sessao)}
+let renovando=null;
+async function renova(){
+ if(!sessao){tela("login");throw Error("Entre de novo.")}
+ if(sessao.vence-Date.now()>60000)return;
+ renovando=renovando||pede("/auth/v1/token?grant_type=refresh_token",{metodo:"POST",corpo:{refresh_token:sessao.refresh_token}}).then(abre).catch(e=>{if(e.status){sessao=null;guardar("sessao",null);tela("login")}throw e}).finally(()=>renovando=null);
+ return renovando}
+const falha=e=>{$("erro").textContent=e.message;$("erro").hidden=false;$("erro").scrollIntoView({block:"nearest"})};
+// Roda uma ação com o botão travado, para um toque duplo não gravar duas vezes.
+async function faz(b,fn){if(b)b.disabled=true;$("erro").hidden=true;try{await fn()}catch(e){falha(e)}finally{if(b)b.disabled=false}}
+
+// ---------- Datas e textos ----------
+const mn=t=>{const[h,m]=t.split(":").map(Number);return h*60+m},hm=m=>String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const br=x=>x.split("-").reverse().join("/"),rs=v=>"R$ "+v.toLocaleString("pt-BR"),pr=x=>(x.a_partir?"a partir de ":"")+rs(x.preco);
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
+const DS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const hr=k=>HR[new Date(k+"T12:00").getDay()],fechado=k=>FX.includes(k)||hr(k).fechado;
+function nomeDia(k){const m=new Date();m.setDate(m.getDate()+1);const w=new Date(k+"T12:00").toLocaleDateString("pt-BR",{weekday:"long"});
+ return(k===iso(new Date())?"Hoje":k===iso(m)?"Amanhã":w[0].toUpperCase()+w.slice(1))+", "+br(k).slice(0,5)}
+// Horários de 30 em 30 minutos, a partir da abertura e de novo a partir do fim da pausa.
+function slots(k){const l=[],a=mn(hr(k).abre),f=mn(hr(k).fecha),pi=cfg.pi?mn(cfg.pi):0,pf=cfg.pf?mn(cfg.pf):0;
+ (pf>pi?[[a,Math.min(pi,f)],[Math.max(a,pf),f]]:[[a,f]]).forEach(([x,y])=>{for(let m=x;m+10<=y;m+=30)l.push(hm(m))});return l}
+function livre(k,h){if(!k||!ocup||fechado(k))return false;const n=new Date(),i=mn(h),f=i+(sv===null?30:S[sv].minutos),pi=cfg.pi?mn(cfg.pi):0,pf=cfg.pf?mn(cfg.pf):0;
+ if(k===iso(n)&&i<=n.getHours()*60+n.getMinutes())return false;
+ if(f>mn(hr(k).fecha)||(pf>pi&&i<pf&&f>pi))return false;
+ return !ocup.some(a=>i<mn(a.hora)+a.minutos&&f>mn(a.hora))}
+
+// ---------- Peças da tela ----------
+const aviso=(t,c)=>{$("msg").textContent=t;$("msg").className=c?"av "+c:""};
+function bot(pai,sel,fn,...f){const b=el("button");b.type="button";b.append(...f);b.setAttribute("aria-pressed",sel);b.onclick=fn;$(pai).append(b);return b}
+function confirma(b,fn){b.onclick=()=>{const s=el("button","Sim, "+b.textContent.toLowerCase()),n=el("button","Não");s.onclick=()=>faz(s,fn);n.onclick=()=>{s.remove();n.replaceWith(b);b.focus()};b.replaceWith(s,n);n.focus()}}
+function cartoes(pai,l,dados,acoes,zap){let ult="";l.forEach(a=>{
+ if(a.dia!==ult){ult=a.dia;const q=l.filter(x=>x.dia===a.dia).length,g=el("div",nomeDia(a.dia),"dia");g.append(el("span",q+(q>1?" horários":" horário")));$(pai).append(g)}
+ const c=el("div",undefined,"ct"),i=el("div"),bs=el("div",undefined,"bs"),[t1,t2]=dados(a);i.append(el("strong",t1),el("div",t2,"sv"));
+ if(zap&&a.tel){const g=a.tel.length>11,w=el("a","WhatsApp "+(g?"+"+a.tel:`(${a.tel.slice(0,2)}) ${a.tel.slice(2,-4)}-${a.tel.slice(-4)}`));w.href="https://wa.me/"+(g?a.tel:"55"+a.tel);w.target="_blank";w.rel="noopener";bs.append(w)}
+ acoes(a,bs);i.append(bs);c.append(el("b",a.hora.slice(0,5)),i);$(pai).append(c)})}
+function item(pai,txt,nome,fn){const e=el("div",undefined,"item"),b=el("button",nome);e.append(el("div",txt),b);confirma(b,fn);$(pai).append(e)}
+
+// ---------- Tela do cliente ----------
+function cliente(){
+ if(!S.length)return;
+ if(dia&&fechado(dia)){dia=null;ocup=null}
+ if(hora&&ocup&&!livre(dia,hora))hora=null;
+ ["s","h"].forEach(i=>$(i).textContent="");const rol=$("d").scrollLeft;$("d").textContent="";
+ S.forEach((x,i)=>bot("s",sv===i,()=>{sv=i;cliente()},el("span",x.nome),el("b",pr(x))));
+ for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);const k=iso(d);
+  bot("d",dia===k,()=>{dia=k;hora=null;ocup=null;cliente();verDia()},d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".",""),el("br"),el("b",d.getDate())).disabled=fechado(k)}
+ $("d").scrollLeft=rol;
+ if(!dia)$("h").append(el("p","Escolha o dia para ver os horários."));
+ else if(!ocup)$("h").append(el("p","Vendo os horários livres..."));
+ else{const l=slots(dia);l.forEach(h=>{bot("h",hora===h,()=>{hora=h;cliente()},h).disabled=!livre(dia,h)});
+  if(!l.some(h=>livre(dia,h)))$("h").append(el("p","Não tem mais horário livre nesse dia. Escolha outro."))}
+ $("m").textContent="";
+ if(!meus.length)$("m").append(el("p","Nenhum horário marcado ainda."));
+ cartoes("m",meus,a=>[a.servico,"Em nome de "+a.nome],(a,bs)=>{const b=el("button","Cancelar horário");bs.append(b);confirma(b,async()=>{
+  const ok=await rpc("cancelar",{p_codigo:a.codigo});await verMeus();aviso(ok?"Horário cancelado.":"Esse horário já passou ou já tinha sido cancelado.");if(dia)await verDia();cliente()})})}
+async function verDia(){const k=dia;try{const o=await rpc("ocupados",{d:k});if(k===dia){ocup=o;cliente()}}catch(e){if(k===dia){$("h").textContent="";$("h").append(el("p",e.message))}}}
+async function verMeus(){meus=codigos.length?await rpc("meus",{p_codigos:codigos.slice(-50)}):[]}
+$("ok").onclick=async()=>{
+ const nome=$("nome").value.trim(),tel=$("tel").value.replace(/\D/g,"");
+ if(sv===null||!dia||!hora)return aviso("Falta escolher serviço, dia ou horário.","er");
+ if(nome.length<2||tel.length<10)return aviso("Informe seu nome e o WhatsApp com DDD.","er");
+ aviso(""); $("ok").disabled=true;$("ok").textContent="Marcando...";
+ const x=S[sv],k=dia,h=hora;
+ try{const c=await rpc("marcar",{p_servico:x.id,p_dia:k,p_hora:h,p_nome:nome,p_tel:tel});
+  codigos.push(c);guardar("codigos",codigos);guardar("eu",{nome,tel});
+  meus.push({codigo:c,dia:k,hora:h,servico:x.nome,nome});meus.sort((a,b)=>(a.dia+a.hora).localeCompare(b.dia+b.hora));
+  aviso(`Agendamento confirmado: ${x.nome}, ${br(k)} às ${h}.`,"ok");hora=null}
+ catch(e){aviso(e.message,"er")}
+ $("ok").disabled=false;$("ok").textContent="Confirmar agendamento";cliente();verDia()};
+
+// ---------- Painel do barbeiro ----------
+let ultima="";
+async function verPainel(forcar){
+ const mes=iso(new Date()).slice(0,8)+"01";
+ const [a,p]=await Promise.all([banco(`ag?select=id,dia,hora,servico,nome,tel,feito,preco&or=(feito.is.false,dia.gte.${mes})&order=dia,hora`),banco("painel?select=meta")]);
+ if(!p.length)throw Error("Este login não é o do barbeiro.");
+ const j=JSON.stringify([a,p,iso(new Date())]);if(!forcar&&j===ultima)return;ultima=j;ag=a;meta=p[0].meta;painel()}
+const recarrega=()=>verPainel(true);
+function painel(){
+ const hoje=iso(new Date()),F=ag.filter(x=>x.feito),H=F.filter(x=>x.dia===hoje),M=F.filter(x=>x.dia.slice(0,7)===hoje.slice(0,7)),soma=l=>l.reduce((t,x)=>t+x.preco,0),v=soma(H);
+ const nums=(id,l)=>{$(id).textContent="";[["Atendimentos",l.length],["Ganhou",rs(soma(l))]].forEach(([t,n])=>{const e=el("div",t);e.append(el("b",n));$(id).append(e)})};
+ nums("hj",H);nums("ms",M);
+ $("pg").value=meta>0?Math.min(v/meta,1):0;if(document.activeElement!==$("meta"))$("meta").value=meta;
+ $("mt").textContent=meta<=0?"Defina sua meta diária.":v>=meta?"Meta do dia batida.":`Faltam ${rs(meta-v)} para a meta de ${rs(meta)}.`;
+ ["agd","fh"].forEach(i=>$(i).textContent="");
+ const P=ag.filter(a=>!a.feito&&a.hora);
+ if(!P.length)$("agd").append(el("p","Nenhum cliente agendado."));
+ cartoes("agd",P,a=>{const x=S.find(x=>x.nome===a.servico);return[a.nome,a.servico+", "+(x&&x.a_partir?"a partir de ":"")+rs(a.preco)]},(a,bs)=>{
+  const c=el("button","Concluir"),x=el("button","Cancelar"),s=S.find(s=>s.nome===a.servico);bs.append(c,x);
+  const conclui=preco=>muda("ag?id=eq."+a.id,"PATCH",{feito:true,preco,...(a.dia>hoje?{dia:hoje,hora:null}:{})}).then(recarrega);
+  c.onclick=()=>{if(!s||!s.a_partir)return faz(c,()=>conclui(a.preco));
+   const i=el("input"),g=el("button","Salvar valor"),n=el("button","Voltar");i.type="number";i.min=0;i.inputMode="numeric";i.value=a.preco;i.setAttribute("aria-label","Valor cobrado em reais");
+   g.onclick=()=>faz(g,()=>{const q=Math.round(+i.value);if(i.value===""||!(q>=0))throw Error("Digite o valor cobrado.");return conclui(q)});n.onclick=painel;bs.replaceChildren(el("span","Quanto cobrou? (R$)"),i,g,n);i.focus()};
+  confirma(x,()=>muda("ag?id=eq."+a.id,"DELETE").then(recarrega))},1);
+ if(!H.length)$("fh").append(el("p","Nenhum atendimento registrado hoje."));
+ H.forEach(x=>item("fh",`${x.servico}: ${rs(x.preco)}${x.nome?" ("+x.nome+")":""}`,"Apagar",()=>muda("ag?id=eq."+x.id,"DELETE").then(recarrega)));fechas()}
+function fechas(){const hoje=iso(new Date());["sem","fx"].forEach(i=>$(i).textContent="");
+ HR.forEach((x,i)=>{const b=bot("sem",x.fechado,()=>faz(b,async()=>{await muda("horarios?dow=eq."+i,"PATCH",{fechado:!x.fechado});x.fechado=!x.fechado;fechas()}),DS[i].slice(0,3).toLowerCase())});
+ FX.filter(k=>k>=hoje).sort().forEach(k=>item("fx","Fechado em "+br(k),"Reabrir",async()=>{await muda("fechados?dia=eq."+k,"DELETE");FX=FX.filter(x=>x!==k);fechas()}))}
+const hav=(t,c)=>{$("hmsg").textContent=t;$("hmsg").className=c||"";$("hmsg").hidden=false},mudou=()=>hav("Mudança ainda não salva. Toque em Salvar horários.");
+function campos(){
+ $("hrs").textContent="";HR.forEach((x,d)=>{const l=el("div",undefined,"hrd");l.append(el("span",DS[d]));["abre","fecha"].forEach((c,j)=>{const e=el("input");e.type="time";e.id="hr"+d+j;e.value=x[c].slice(0,5);e.setAttribute("aria-label",DS[d]+", "+c+" às");e.oninput=mudou;l.append(e)});$("hrs").append(l)});
+ ["pi","pf"].forEach(k=>{$("c_"+k).value=cfg[k]?cfg[k].slice(0,5):"";$("c_"+k).oninput=mudou});
+ $("sel").textContent="";S.forEach((x,i)=>$("sel").add(new Option(`${x.nome} (${pr(x)})`,i)));$("sel").onchange=()=>$("val").value=S[$("sel").value].preco;$("val").value=S[0].preco}
+$("hsv").onclick=()=>faz($("hsv"),async()=>{
+ const N=HR.map((x,d)=>[$("hr"+d+0).value,$("hr"+d+1).value]),pi=$("c_pi").value,pf=$("c_pf").value,ruim=N.findIndex(x=>!x[0]||!x[1]||x[0]>=x[1]);
+ if(ruim>=0)return hav("Confira o horário de "+DS[ruim].toLowerCase()+": a hora de fechar precisa ser depois da hora de abrir.");
+ if(!pi!==!pf||(pi&&pi>=pf))return hav("Confira a pausa: o fim precisa ser depois do começo. Para não ter pausa, apague os dois.");
+ try{for(let d=0;d<7;d++)if(N[d][0]!==HR[d].abre.slice(0,5)||N[d][1]!==HR[d].fecha.slice(0,5)){await muda("horarios?dow=eq."+d,"PATCH",{abre:N[d][0],fecha:N[d][1]});HR[d].abre=N[d][0];HR[d].fecha=N[d][1]}
+  await muda("cfg?id=eq.1","PATCH",{pi:pi||null,pf:pf||null});cfg={pi:pi||null,pf:pf||null}}catch(e){return hav("Não salvou tudo. "+e.message)}
+ hav("Horários salvos.","ok")});
+$("fadd").onclick=()=>faz($("fadd"),async()=>{const k=$("fd").value;if(!k)throw Error("Escolha a data que vai fechar.");if(!FX.includes(k)){await muda("fechados","POST",{dia:k});FX.push(k)}$("fd").value="";fechas()});
+$("add").onclick=()=>faz($("add"),async()=>{const x=S[$("sel").value],q=Math.round(+$("val").value);if($("val").value===""||!(q>=0))throw Error("Digite o valor cobrado.");await muda("ag","POST",{dia:iso(new Date()),servico:x.nome,minutos:x.minutos,preco:q,feito:true});await recarrega()});
+$("meta").onchange=()=>faz(null,async()=>{const q=Math.max(0,Math.round(+$("meta").value||0));await muda("painel?id=eq.1","PATCH",{meta:q});await recarrega()});
+
+// ---------- Entrar e sair ----------
+function tela(t){["cli","login","nova","pn"].forEach(i=>$(i).hidden=i!==t);$("erro").hidden=true;scrollTo(0,0)}
+async function abrePainel(){tela("pn");campos();await verPainel(true)}
+const vaiPainel=()=>sessao?faz(null,abrePainel):tela("login"),vaiCliente=()=>{tela("cli");faz(null,async()=>{await carrega();if(dia)verDia()})};
+const lav=(i,t,c)=>{$(i).textContent=t;$(i).className="av "+(c||"");$(i).hidden=!t};
+$("ir").onclick=vaiPainel;$("volta").onclick=vaiCliente;
+$("login").onsubmit=async e=>{e.preventDefault();$("entrar").disabled=true;lav("lmsg","");
+ try{abre(await pede("/auth/v1/token?grant_type=password",{metodo:"POST",corpo:{email:$("email").value.trim(),password:$("senha").value}}))}
+ catch(x){$("entrar").disabled=false;return lav("lmsg",x.status===400?"E-mail ou senha errados.":x.status===429?"Muitas tentativas. Espere um pouco e tente de novo.":x.message)}
+ $("entrar").disabled=false;$("senha").value="";
+ try{await abrePainel()}catch(x){sessao=null;guardar("sessao",null);tela("login");lav("lmsg",x.message)}};
+$("esqueci").onclick=async()=>{const m=$("email").value.trim();if(!m)return lav("lmsg","Escreva seu e-mail ali em cima e toque de novo.");
+ try{await pede("/auth/v1/recover?redirect_to="+encodeURIComponent(location.origin+location.pathname),{metodo:"POST",corpo:{email:m}});lav("lmsg","Se esse for o e-mail do barbeiro, vai chegar um link para criar outra senha.","ok")}catch(x){lav("lmsg",x.message)}};
+$("nova").onsubmit=async e=>{e.preventDefault();try{await pede("/auth/v1/user",{metodo:"PUT",corpo:{password:$("senha2").value},barbeiro:true});$("senha2").value="";await abrePainel()}catch(x){lav("nmsg",x.message)}};
+$("sair").onclick=()=>faz($("sair"),async()=>{const t=sessao;try{await pede("/auth/v1/logout?scope=local",{metodo:"POST",barbeiro:true})}catch(e){}sessao=null;ag=[];ultima="";guardar("sessao",null);vaiCliente()});
+
+// ---------- Começo ----------
+async function carrega(){
+ const [s,h,f,c]=await Promise.all(["servicos?select=*&order=id","horarios?select=*&order=dow","fechados?select=dia","cfg?select=pi,pf"].map(x=>pede("/rest/v1/"+x)));
+ S=s;HR=h;FX=f.map(x=>x.dia);cfg=c[0]||{};cliente();await verMeus();cliente()}
+const eu=ler("eu",null);if(eu){$("nome").value=eu.nome;$("tel").value=eu.tel}
+(async()=>{
+ const q=new URLSearchParams(location.hash.slice(1));
+ try{await carrega()}catch(e){$("s").textContent="";return falha(e)}
+ if(q.get("type")==="recovery"&&q.get("access_token")){abre({access_token:q.get("access_token"),refresh_token:q.get("refresh_token"),expires_in:+q.get("expires_in")});history.replaceState(null,"",location.pathname);return tela("nova")}
+ if(location.hash==="#barbeiro")vaiPainel()})();
+// Atualiza sozinho enquanto a página está aberta: o barbeiro vê cliente novo, e o cliente vê o que já foi ocupado.
+const atualiza=()=>{if(document.hidden)return;if(!$("pn").hidden&&sessao&&!$("agd").contains(document.activeElement))verPainel().catch(()=>{});else if(!$("cli").hidden&&dia)verDia()};
+setInterval(atualiza,30000);document.addEventListener("visibilitychange",atualiza);
+</script>
+</body>
+</html>
